@@ -9,7 +9,9 @@ SITE = "https://fcrecruitment.com.au"
 NAME = "F1rst Contact Recruitment"
 PHONE, PHONE_INTL = "0430 306 679", "+61430306679"
 EMAIL = "ryan@fcrecruitment.com.au"
-LINKEDIN = ""  # add Ryan's / the company's LinkedIn URL here, e.g. "https://www.linkedin.com/in/..."
+LINKEDIN = "https://www.linkedin.com/company/f1rst-contact-recruitment/"
+RYAN_LI = "https://www.linkedin.com/in/ryangraham1/"
+ANEESHA_LI = "https://www.linkedin.com/in/aneeshagraham/"
 FORM_ENDPOINT = ""  # optional JSON endpoint for the enquiry form; empty = opens an email to Ryan
 TAGLINE = "F1rst in connecting the right talent to the right opportunity"
 TODAY = datetime.date.today().isoformat()
@@ -91,12 +93,18 @@ EXPERTISE = [
 ]
 
 TESTIMONIALS = [
+ ("I feel compelled to write a recommendation for Ryan as he is easily the best recruitment consultant I have had the pleasure of being a client of. His understanding of the role and the wider industry was exceptional…","Alasdair Humberston","Senior CRO & Experimentation Leader"),
  ("Ryan's candidates were always stronger than other recruiter's. This is due to his expertise in the technologies he recruits for, and a careful and diligent screening processes.","Kelvin Chang","Managing Director, OZ Discus Pty Ltd"),
  ("I have worked with Ryan for many years and he has never failed to deliver high-quality candidates that match the brief… I can definitely recommend using his services.","James Malloch","Head of IT at SALMAT"),
  ("Ryan is one of those very rare recruitment consultants who understands both the candidate and the company's point of view …and will only send candidates that are a good match to the required role.","Brendan Ghumman","Software Development Manager, Infomedia"),
  ("Ryan is seasoned, enthusiastic and has a penchant for spotting opportunities. I am especially thankful for his empathy and the fact that he was among the very few recruiters who promptly responded.","Sandeep Pandey","Senior Consultant at Deloitte"),
- ("Due to his specialism in .NET developers, he easily understands what your strengths are technically as well as your weaknesses. I felt very comfortable working with him.","Bishoy Hanna","Solutions Architect"),
  ("I have worked with Ryan over the past year or so and highly regard his professionalism, friendliness and honesty. He takes the time to understand what I am after in order to provide me with the best possible resources for my teams.","Daniel Christos","Founder & Director, Cypha Interactive"),
+ ("Due to his specialism in .NET developers, he easily understands what your strengths are technically as well as your weaknesses. I felt very comfortable working with him.","Bishoy Hanna","Solutions Architect"),
+ ("Ryan definitely went above and beyond for me when I was looking for another role to move on to, he put heaps of effort into lining up opportunities for me, and ultimately, this led to me getting offer! Highly recommended!","David Carson","Principal Software Engineer, DesignCrowd"),
+ ("Ryan provides great work, excellent communications and fantastic results. I have worked with him multiple times and look forward to doing so again in the future.","Bipro Das","Head of Engineering"),
+ ("I have dealt with Ryan as a recruiter for myself and have found him very helpful, enthusiastic and just a very pleasing person to work with. He presents himself as someone who knows his stuff and does his best for both the employers and candidates he represents.","Gerard Pang","Software Architect, Indue Ltd"),
+ ("Ryan is a very professional recruiter. His genuine intention to help candidates finding their dream job makes him stand out from the crowd. Very recommended IT recruiter.","Ingsen Tjoeng","Agile Delivery Lead"),
+ ("Great consultant. Superior in negotiation skills. Friendly and very helpful.","Norm To","Digital Consultant"),
 ]
 
 FUNDAMENTALS = [
@@ -316,7 +324,8 @@ def home():
 
 <section class="section-sky"><div class="wrap">
 <div class="section-head center"><span class="eyebrow">Testimonials</span><h2>Testimonials</h2></div>
-{tgrid(TESTIMONIALS)}
+{tgrid(TESTIMONIALS[:6])}
+<p style="text-align:center;margin-top:34px"><a class="btn btn-outline" href="{r('/about/testimonials/')}">Read more testimonials {I['arrow']}</a></p>
 </div></section>
 
 <section><div class="wrap duo">
@@ -332,6 +341,8 @@ def team():
     p = "/about/meet-the-team/"
     trail = [("About","/"),("Meet the Team",p)]
     r = lambda h: rel(p, h)
+    def li_btn(url, name):
+        return f'<a class="btn btn-outline" href="{url}" target="_blank" rel="noopener">{I["in"]} {name} on LinkedIn</a>'
     body = page_hero(p, trail, "About", "Meet the <em>Team</em>") + f'''
 <section><div class="wrap founder">
 <div class="founder-art"><div class="leaf"><div class="mono">RG</div><p>Ryan Graham<br><small style="font-family:var(--sans);color:var(--sky);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase">Director | Principal Consultant</small></p></div>
@@ -342,16 +353,24 @@ def team():
 <p>Then, after being a driving force behind a Sydney based start-up and considerably growing the size of the company, Ryan moved on to establish his own specialist IT recruitment business in 2013 – F1rst Contact Recruitment.</p>
 <p>He now partners with clients across various industries to provide customised solutions for their recruitment needs.</p>
 <div class="sig">Ryan Graham<small>{PHONE} &middot; {EMAIL}</small></div>
-<p style="margin-top:26px"><a class="btn btn-primary" href="{r('/contact-us/')}">Contact Us {I['arrow']}</a></p></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn btn-primary" href="{r('/contact-us/')}">Contact Us {I['arrow']}</a>{li_btn(RYAN_LI, "Ryan")}</div></div>
 </div></section>
-<section class="section-sky"><div class="wrap"><div class="section-head center"><span class="eyebrow">Testimonials</span><h2>Testimonials</h2></div>{tgrid(TESTIMONIALS[:3])}
+<section class="section-sky"><div class="wrap founder founder-rev">
+<div><span class="eyebrow">Principal Consultant | Executive and Tech Search</span><h2>Aneesha Graham</h2>
+<p class="lead">Aneesha joined F1rst Contact Recruitment in 2025 as Principal Consultant, focusing on Executive and Tech Search.</p>
+<p>Like Ryan, she works hard to understand the needs and objectives of both clients and candidates, in order to connect the right talent to the right opportunity.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">{li_btn(ANEESHA_LI, "Aneesha")}</div></div>
+<div class="founder-art"><div class="leaf" style="background:var(--blue)"><div class="mono" style="color:#fff">AG</div><p>Aneesha Graham<br><small style="font-family:var(--sans);color:var(--sky-2);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase">Principal Consultant</small></p></div>
+<div class="badge"><b>Since 2025</b>at F1rst Contact</div></div>
+</div></section>
+<section><div class="wrap"><div class="section-head center"><span class="eyebrow">Testimonials</span><h2>Testimonials</h2></div>{tgrid(TESTIMONIALS[:3])}
 <p style="text-align:center;margin-top:34px"><a class="btn btn-outline" href="{r('/about/testimonials/')}">Read all testimonials {I['arrow']}</a></p></div></section>
 {cta_band(p)}'''
-    person = {"@context":"https://schema.org","@type":"Person","@id":SITE+"/#ryan","name":"Ryan Graham","jobTitle":"Director | Principal Consultant","worksFor":{"@id":SITE+"/#org"},"email":EMAIL,"telephone":PHONE_INTL,"address":{"@type":"PostalAddress","addressLocality":"Sydney","addressCountry":"AU"}}
-    if LINKEDIN: person["sameAs"]=[LINKEDIN]
-    page(p, "Meet the Team – Ryan Graham | F1rst Contact Recruitment",
-         "Ryan Graham, Director and Principal Consultant, began his recruitment career in 2006 and established specialist IT recruitment business F1rst Contact Recruitment in 2013.",
-         body, trail, [person], "0.8")
+    ryan = {"@context":"https://schema.org","@type":"Person","@id":SITE+"/#ryan","name":"Ryan Graham","jobTitle":"Director | Principal Consultant","worksFor":{"@id":SITE+"/#org"},"email":EMAIL,"telephone":PHONE_INTL,"sameAs":[RYAN_LI],"address":{"@type":"PostalAddress","addressLocality":"Sydney","addressCountry":"AU"}}
+    aneesha = {"@context":"https://schema.org","@type":"Person","@id":SITE+"/#aneesha","name":"Aneesha Graham","jobTitle":"Principal Consultant | Executive and Tech Search","worksFor":{"@id":SITE+"/#org"},"sameAs":[ANEESHA_LI],"address":{"@type":"PostalAddress","addressLocality":"Sydney","addressCountry":"AU"}}
+    page(p, "Meet the Team – Ryan & Aneesha Graham | F1rst Contact Recruitment",
+         "Meet Ryan Graham, Director and Principal Consultant, in recruitment since 2006, and Aneesha Graham, Principal Consultant for Executive and Tech Search, at F1rst Contact Recruitment.",
+         body, trail, [ryan, aneesha], "0.8")
 
 def testimonials():
     p = "/about/testimonials/"
@@ -416,26 +435,31 @@ def jobs():
 def contact():
     p = "/contact-us/"
     trail = [("About","/"),("Contact Us",p)]
-    li = f'<div class="crow"><div class="icon">{I["in"]}</div><div><small>Social Networks</small><b><a href="{LINKEDIN}" target="_blank" rel="noopener">Ryan Graham &middot; LinkedIn</a></b></div></div>' if LINKEDIN else ""
+    xp_opts = "".join(f"<option>{esc(t)}</option>" for _, t, *_ in EXPERTISE)
     body = page_hero(p, trail, "Contact Us", "Contact <em>Us</em>", "For all enquiries please call Ryan Graham") + f'''
 <section><div class="wrap contact-grid">
 <div class="cinfo"><h2>Located in Sydney, we work right across Australia</h2>
 <div class="crow"><div class="icon">{I['tel']}</div><div><small>Phone</small><b><a href="tel:{PHONE_INTL}">{PHONE}</a></b></div></div>
 <div class="crow"><div class="icon">{I['mail']}</div><div><small>Email</small><b><a href="mailto:{EMAIL}">{EMAIL}</a></b></div></div>
 <div class="crow"><div class="icon">{I['pin']}</div><div><small>Web</small><b>www.fcrecruitment.com.au</b></div></div>
-{li}
+<div class="crow"><div class="icon">{I['in']}</div><div><small>Social Networks</small><b><a href="{LINKEDIN}" target="_blank" rel="noopener">F1rst Contact Recruitment</a></b><b><a href="{RYAN_LI}" target="_blank" rel="noopener">Ryan Graham</a></b></div></div>
 </div>
 <form class="enquiry" data-endpoint="{FORM_ENDPOINT}" novalidate>
-<h2 style="font-size:1.5rem">Send a message</h2>
+<h2 style="font-size:1.5rem">Send an enquiry</h2>
 <div class="fields">
+<div class="full"><div class="toggle" role="radiogroup" aria-label="I am">
+<input type="radio" name="type" value="employer" id="type-employer" checked><label for="type-employer">I'm hiring</label>
+<input type="radio" name="type" value="candidate" id="type-candidate"><label for="type-candidate">I'm looking for a role</label></div></div>
 <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
 <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-<div><label for="f-company">Company</label><input id="f-company" name="company"></div>
-<div class="full"><label for="f-msg">Message</label><textarea id="f-msg" name="message"></textarea></div>
+<div><label for="f-company">Company / current role</label><input id="f-company" name="company"></div>
+<div class="full"><label for="f-area">Area</label><select id="f-area" name="area"><option value="">Choose an area (optional)</option>{xp_opts}</select></div>
+<div class="full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Tell us about the role you're hiring for, or the role you're looking for."></textarea></div>
 </div>
-<p style="margin:22px 0 0"><button class="btn btn-primary" type="submit">Send {I['arrow']}</button></p>
+<p style="margin:22px 0 0"><button class="btn btn-primary" type="submit">Send enquiry {I['arrow']}</button></p>
 <p class="form-status" role="status" aria-live="polite"></p>
+<p class="form-note">Prefer to talk? Call Ryan on <a href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
 </form>
 </div></section>'''
     cp = {"@context":"https://schema.org","@type":"ContactPage","name":"Contact F1rst Contact Recruitment","url":SITE+p,"about":{"@id":SITE+"/#org"}}

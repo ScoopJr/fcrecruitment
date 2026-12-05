@@ -376,3 +376,8 @@ html.anim .card.rv.in .icon{scale:1}
 .fbottom .credit{opacity:.7}
 .fbottom .credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .fbottom .credit a:hover{color:var(--sky)}
+.founder-rev{grid-template-columns:1.15fr .85fr}
+.founder-rev .founder-art{justify-self:end}
+@media (max-width:900px){.founder-rev{grid-template-columns:1fr}.founder-rev .founder-art{order:-1;justify-self:start}}
+.crow b{display:block}
+.btn-outline svg{width:18px;height:18px;color:#0a66c2}

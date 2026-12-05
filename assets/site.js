@@ -93,6 +93,10 @@
   setInterval(check, 400);
   onScroll();
 
+  // Pre-select enquiry type from ?type=employer|candidate
+  var t = new URLSearchParams(location.search).get('type');
+  if (t) { var rb = document.getElementById('type-' + t); if (rb) rb.checked = true; }
+
   // ---- Enquiry form: posts JSON to data-endpoint when set, otherwise opens an email to Ryan ----
   var form = document.querySelector('form.enquiry');
   if (form) form.addEventListener('submit', function (e) {
@@ -106,9 +110,9 @@
         .then(function (r) { if (!r.ok) throw 0; form.reset(); status.textContent = 'Thank you — Ryan will be in touch.'; })
         .catch(function () { status.textContent = 'Something went wrong. Please email ryan@fcrecruitment.com.au.'; });
     } else {
-      var subject = 'Website enquiry — ' + (data.name || '');
+      var subject = (data.type === 'candidate' ? 'Candidate enquiry' : 'Hiring enquiry') + ' — ' + (data.name || '');
       var body = 'Name: ' + (data.name || '') + '\nEmail: ' + (data.email || '') + '\nPhone: ' + (data.phone || '') +
-        '\nCompany: ' + (data.company || '') + '\n\n' + (data.message || '');
+        '\nCompany / role: ' + (data.company || '') + '\nArea: ' + (data.area || '') + '\n\n' + (data.message || '');
       location.href = 'mailto:ryan@fcrecruitment.com.au?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       status.textContent = 'Opening your email app…';
     }
