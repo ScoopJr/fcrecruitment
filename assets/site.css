@@ -365,7 +365,6 @@ html.anim .rv .eyebrow::before{width:0;transition:width .7s .35s}
 html.anim .rv.in .eyebrow::before{width:28px}
 html.anim .card.rv .icon{scale:.5;transition:scale .6s cubic-bezier(.3,1.6,.5,1),background .25s,color .25s;transition-delay:calc(var(--i,0) * 90ms + .3s)}
 html.anim .card.rv.in .icon{scale:1}
-.marquee{rotate:-1.5deg;margin:20px -10px;scale:1.02}
 .marquee-track{translate:calc(var(--sy,0) * -0.15px) 0}
 
 @media (prefers-reduced-motion:reduce){
@@ -373,3 +372,7 @@ html.anim .card.rv.in .icon{scale:1}
   .hero-art,.hero::before,.page-hero::after,.marquee-track{translate:none!important}
   .fstep{opacity:1;scale:1}
 }
+
+.fbottom .credit{opacity:.7}
+.fbottom .credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.fbottom .credit a:hover{color:var(--sky)}
