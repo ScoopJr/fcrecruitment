@@ -82,17 +82,48 @@
       var c = counters[j].getBoundingClientRect();
       if (c.top < vh * 0.92) { if (!reduce) runCount(counters[j]); counters.splice(j, 1); }
     }
-    rails.forEach(function (rail) {
-      var steps = rail.querySelectorAll('.fstep'), line = vh * 0.5, active = -1;
-      steps.forEach(function (s, n) { var b = s.getBoundingClientRect(); if (b.top < line) active = n; });
-      steps.forEach(function (s, n) {
-        s.classList.toggle('active', n === active);
-        s.classList.toggle('done', n < active);
+  }
+
+  // ---- Fundamentals: scroll-linked, eased highlight ----
+  // Each step gets a focus value (0..1) from its distance to the middle of the screen.
+  // Values ease towards their target every frame, so chunky mouse-wheel steps still glide.
+  var fx = rails.map(function (rail) {
+    return { rail: rail, steps: Array.prototype.slice.call(rail.querySelectorAll('.fstep')).map(function (el) { return { el: el, f: 0, tf: 0, d: 0, td: 0 }; }), p: 0, tp: 0 };
+  });
+  var fxRunning = false;
+  function fxTargets() {
+    var vh = window.innerHeight, line = vh * 0.5, range = vh * 0.3, plateau = vh * 0.1;
+    fx.forEach(function (r) {
+      r.steps.forEach(function (s) {
+        var b = s.el.getBoundingClientRect(), mid = b.top + Math.min(b.height, 160) / 2;
+        var t = Math.max(0, Math.min(1, 1 - (Math.abs(mid - line) - plateau) / range));
+        s.tf = t * t * (3 - 2 * t);
+        s.td = Math.max(s.tf, Math.max(0, Math.min(1, (line - b.top) / 60)));
       });
-      var rr = rail.getBoundingClientRect();
-      var p = Math.max(0, Math.min(1, (line - rr.top) / rr.height));
-      rail.style.setProperty('--p', p.toFixed(3));
+      var rr = r.rail.getBoundingClientRect();
+      r.tp = Math.max(0, Math.min(1, (line - rr.top) / rr.height));
     });
+  }
+  function fxFrame() {
+    var moving = false, k = reduce ? 1 : 0.12;
+    fx.forEach(function (r) {
+      r.steps.forEach(function (s) {
+        s.f += (s.tf - s.f) * k; s.d += (s.td - s.d) * k;
+        if (Math.abs(s.tf - s.f) > 0.002 || Math.abs(s.td - s.d) > 0.002) moving = true; else { s.f = s.tf; s.d = s.td; }
+        s.el.style.setProperty('--f', s.f.toFixed(4));
+        s.el.style.setProperty('--d', s.d.toFixed(4));
+      });
+      r.p += (r.tp - r.p) * k;
+      if (Math.abs(r.tp - r.p) > 0.001) moving = true; else r.p = r.tp;
+      r.rail.style.setProperty('--p', r.p.toFixed(4));
+    });
+    fxRunning = moving;
+    if (moving) requestAnimationFrame(fxFrame);
+  }
+  function fxUpdate() {
+    if (!fx.length) return;
+    fxTargets();
+    if (!fxRunning) { fxRunning = true; requestAnimationFrame(fxFrame); }
   }
 
   // only the elements that use the scroll value get it, so scrolling doesn't restyle the whole page
@@ -100,11 +131,13 @@
   var ticking = false;
   function onScroll() {
     setSolid();
+    fxUpdate();
     if (!reduce) { var sy = Math.min(window.scrollY, 1400); for (var q = 0; q < para.length; q++) para[q].style.setProperty('--sy', sy); }
     if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; check(); }); }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
+  window.addEventListener('resize', fxUpdate);
   window.addEventListener('load', onScroll);
   setInterval(check, 400);
   onScroll();
