@@ -99,7 +99,7 @@ em.hl{font-style:italic;color:var(--blue);font-weight:400}
 .hero-bubble cite small{display:block;font-weight:500;color:var(--slate)}
 .chip{position:absolute;background:#fff;color:var(--navy);font-weight:600;font-size:.84rem;padding:10px 16px;border-radius:999px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);display:flex;align-items:center;gap:8px;animation:float 7s ease-in-out infinite;white-space:nowrap}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--blue);display:block}
-.chip.c1{top:2%;left:4%}.chip.c2{top:30%;right:-6%;animation-delay:-2s}.chip.c3{bottom:8%;left:-6%;animation-delay:-4s}.chip.c4{bottom:-2%;right:12%;animation-delay:-1s}
+.chip.c1{top:2%;left:4%}.chip.c2{display:none}.chip.c3{bottom:8%;left:-6%;animation-delay:-4s}.chip.c4{bottom:-2%;right:12%;animation-delay:-1s}
 .hero-mark{position:absolute;width:92px;height:92px;right:2%;top:-4%;filter:drop-shadow(0 16px 30px rgba(0,0,0,.4))}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.chip,.marquee-track{animation:none!important}}
