@@ -66,7 +66,7 @@ em.hl{font-style:italic;color:var(--blue);font-weight:400}
 .menu .cta a:hover{background:var(--blue);color:#fff}
 .burger{display:none;background:none;border:0;width:44px;height:44px;border-radius:12px;cursor:pointer;color:var(--navy)}
 .burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;border-radius:2px;transition:.25s}
-@media (max-width:1080px){
+@media (max-width:1340px){
   .burger{display:block}
   .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;align-items:stretch;background:#fff;padding:12px 20px 28px;gap:2px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);max-height:calc(100vh - 78px);overflow:auto;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s}
   .nav-open .menu{transform:none;opacity:1;visibility:visible}
@@ -381,3 +381,23 @@ html.anim .card.rv.in .icon{scale:1}
 @media (max-width:900px){.founder-rev{grid-template-columns:1fr}.founder-rev .founder-art{order:-1;justify-self:start}}
 .crow b{display:block}
 .btn-outline svg{width:18px;height:18px;color:#0a66c2}
+/* International */
+.world{background:linear-gradient(160deg,var(--navy),#03244d);color:#c3dcec;position:relative;overflow:hidden}
+.world::after{content:"";position:absolute;width:360px;height:360px;left:-120px;bottom:-180px;border-radius:var(--leaf);background:var(--sky);opacity:.12}
+.world h2{color:#fff}.world .eyebrow{color:var(--sky)}.world .lead{color:#c3dcec}
+.world .wrap{position:relative;z-index:1}
+.regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.region{display:flex;align-items:center;gap:14px;padding:20px 22px;border-radius:20px 20px 0 20px;background:#fff;border:1px solid var(--line);font-family:var(--serif);font-weight:700;color:var(--navy);font-size:1.08rem;transition:transform .25s,box-shadow .25s}
+.region:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.region:first-child{grid-column:1/-1;background:var(--blue);border-color:var(--blue);color:#fff;font-size:1.25rem}
+.region:first-child .rdot{background:#fff}
+.rdot{width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px rgba(7,145,200,.15);flex-shrink:0;animation:ping 2.4s ease-out infinite}
+.region:nth-child(2) .rdot{animation-delay:.3s}.region:nth-child(3) .rdot{animation-delay:.6s}.region:nth-child(4) .rdot{animation-delay:.9s}.region:nth-child(5) .rdot{animation-delay:1.2s}.region:nth-child(6) .rdot{animation-delay:1.5s}.region:nth-child(7) .rdot{animation-delay:1.8s}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(142,215,249,.7)}70%{box-shadow:0 0 0 12px rgba(142,215,249,0)}100%{box-shadow:0 0 0 0 rgba(142,215,249,0)}}
+.world .region{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff}
+.world .region:first-child{background:var(--blue);border-color:var(--blue)}
+.world .rdot{background:var(--sky)}
+#contact .section-head{margin-bottom:40px}
+
+.site-header .wrap{max-width:1360px}
+.menu a{padding:10px 11px;font-size:.9rem}

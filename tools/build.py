@@ -114,16 +114,19 @@ FUNDAMENTALS = [
 ]
 
 ABOUT = [
- "F1rst Contact Recruitment specialises in the contract and permanent recruitment of professionals within the IT sector across all industries.",
+ "F1rst Contact Recruitment specialises in placing contract and permanent Tech Talent across all industries within Australia, UK/Europe, USA, Singapore, South Africa and Asia.",
  "We believe that people are the most important part of any business and so we work hard to understand the needs and objectives of both clients and candidates, in order to connect the right talent to the right opportunity.",
- "With over 10 years experience within the Australian market we are more than able to offer a comprehensive view of the industry to clients and candidates alike and create a tailored solution to meet your needs.",
+ "With nearly 20 years experience in Tech Search, we are more than able to offer a comprehensive view of the industry to clients and candidates alike and create a tailored solution to meet your needs.",
 ]
+REGIONS = ["Australia","UK & Europe","USA","Singapore","Vietnam","South Africa","Asia Pacific"]
+LOCATION = "Based in Sydney, we work with clients globally"
 QUOTE = "I genuinely enjoy helping clients and candidates achieve their organisational and career goals."
 
 # ---------------------------------------------------------------- layout
 NAV = [
  ("About","/",[("Meet the Team","/about/meet-the-team/"),("Testimonials","/about/testimonials/")]),
  ("Areas of Expertise","/area-of-expertise/",[]),
+ ("International","/international-recruitment/",[]),
  ("Our Recruitment Fundamentals","/our-recruitment-fundamentals/",[]),
  ("Diversity and Inclusions","/diversity-and-inclusions/",[]),
  ("Current Jobs","/current-jobs/",[]),
@@ -165,9 +168,9 @@ def footer(path):
 <div class="fgrid">
 <div><a class="brand" href="{r('/')}"><img src="{r('/assets/mark.svg')}" alt="" width="44" height="44"><span>{wordmark()}</span></a>
 <p class="tagline">{TAGLINE}</p></div>
-<div><h4>About</h4><ul><li><a href="{r('/')}">About</a></li><li><a href="{r('/about/meet-the-team/')}">Meet the Team</a></li><li><a href="{r('/about/testimonials/')}">Testimonials</a></li><li><a href="{r('/our-recruitment-fundamentals/')}">Our Recruitment Fundamentals</a></li><li><a href="{r('/diversity-and-inclusions/')}">Diversity and Inclusions</a></li><li><a href="{r('/current-jobs/')}">Current Jobs</a></li></ul></div>
+<div><h4>About</h4><ul><li><a href="{r('/')}">About</a></li><li><a href="{r('/about/meet-the-team/')}">Meet the Team</a></li><li><a href="{r('/about/testimonials/')}">Testimonials</a></li><li><a href="{r('/international-recruitment/')}">International Recruitment</a></li><li><a href="{r('/our-recruitment-fundamentals/')}">Our Recruitment Fundamentals</a></li><li><a href="{r('/diversity-and-inclusions/')}">Diversity and Inclusions</a></li><li><a href="{r('/current-jobs/')}">Current Jobs</a></li></ul></div>
 <div><h4>Areas of Expertise</h4><ul>{xp}<li><a href="{r('/area-of-expertise/')}">View all &rarr;</a></li></ul></div>
-<div><h4>Contact Us</h4><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Located in Sydney, we work right across Australia</li>{li}</ul></div>
+<div><h4>Contact Us</h4><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{LOCATION}</li>{li}</ul></div>
 </div>
 <div class="fbottom"><span>&copy; {datetime.date.today().year} {NAME}</span><span>Specialists in IT Recruitment</span><span class="credit">Built by <a href="https://missedcalls.com.au" target="_blank" rel="noopener">missedcalls.com.au</a></span></div>
 </div></footer>
@@ -181,7 +184,7 @@ def org_schema():
       "description":ABOUT[0],
       "telephone":PHONE_INTL,"email":EMAIL,"foundingDate":"2013",
       "address":{"@type":"PostalAddress","addressLocality":"Sydney","addressRegion":"NSW","addressCountry":"AU"},
-      "areaServed":{"@type":"Country","name":"Australia"},
+      "areaServed":[{"@type":"Place","name":x} for x in REGIONS],
       "founder":{"@type":"Person","@id":SITE+"/#ryan","name":"Ryan Graham","jobTitle":"Director | Principal Consultant"},
       "knowsAbout":["IT recruitment","Contract recruitment","Permanent recruitment"]+[t for _,t,*_ in EXPERTISE],
       "slogan":TAGLINE,
@@ -250,7 +253,7 @@ def page_hero(path, trail, eyebrow, h1, lead=""):
 
 def cta_band(path):
     r = lambda x: rel(path, x)
-    return f'''<section><div class="wrap"><div class="cta-band"><div><h2>Contact Us</h2><p>For all enquiries please call Ryan Graham. Located in Sydney, we work right across Australia.</p></div>
+    return f'''<section><div class="wrap"><div class="cta-band"><div><h2>Contact Us</h2><p>For all enquiries please call Ryan Graham. {LOCATION}.</p></div>
 <div class="btns"><a class="btn btn-light" href="tel:{PHONE_INTL}">{I['tel']} {PHONE}</a><a class="btn btn-ghost" href="mailto:{EMAIL}">{EMAIL}</a></div></div></div></section>'''
 
 def tgrid(items):
@@ -289,7 +292,7 @@ def home():
 <h1>F1rst in connecting the right <em>talent</em> to the right <em>opportunity</em></h1>
 <p class="lead">{ABOUT[0]}</p>
 <div class="hero-ctas"><a class="btn btn-primary" href="{r('/contact-us/')}">Contact Us {I['arrow']}</a><a class="btn btn-ghost" href="{r('/area-of-expertise/')}">Areas of Expertise</a></div>
-<div class="hero-meta"><span>{I['brief']}Contract and permanent</span><span>{I['pin']}Located in Sydney, we work right across Australia</span></div>
+<div class="hero-meta"><span>{I['brief']}Contract and permanent</span><span>{I['pin']}{LOCATION}</span></div>
 </div>
 <div class="hero-art" aria-hidden="true">
 <div class="hero-bubble leaf"><div class="q">&ldquo;</div><p>{QUOTE}</p><cite>Ryan Graham<small>Director | Principal Consultant</small></cite></div>
@@ -299,10 +302,10 @@ def home():
 </div></section>
 
 <div class="stats"><div class="wrap"><div class="grid g4">
-<div class="stat"><b data-count="10" data-suffix="+">10+</b><span>Years experience within the Australian market</span></div>
-<div class="stat"><b data-count="2006">2006</b><span>Ryan began his recruitment career</span></div>
+<div class="stat"><b data-count="20" data-suffix="+">20+</b><span>Years experience in Tech Search</span></div>
+<div class="stat"><b data-count="2006">2006</b><span>Recruiting tech talent since</span></div>
 <div class="stat"><b data-count="2013">2013</b><span>F1rst Contact Recruitment established</span></div>
-<div class="stat"><b>IT</b><span>Contract and permanent, across all industries</span></div>
+<div class="stat"><b>Global</b><span>Contract and permanent, across all industries</span></div>
 </div></div></div>
 
 <section><div class="wrap split">
@@ -320,6 +323,13 @@ def home():
 <div class="grid g4">{xp_cards(p, EXPERTISE)}</div>
 </div></section>
 
+<section class="world"><div class="wrap split">
+<div><span class="eyebrow">International Recruitment</span><h2>Based in Sydney, placing Tech Talent globally</h2>
+<p class="lead">We work with clients and candidates in Australia, UK/Europe, USA, Singapore, Vietnam, South Africa and across Asia Pacific.</p>
+<a class="btn btn-light" href="{r('/international-recruitment/')}">International Recruitment {I['arrow']}</a></div>
+<div>{region_tiles()}</div>
+</div></section>
+
 {fundamentals_block("Our Recruitment Fundamentals", "To ensure a smooth process, we implement the following performance criteria")}
 
 <section class="section-sky"><div class="wrap">
@@ -332,9 +342,9 @@ def home():
 <div class="panel dark"><span class="eyebrow" style="color:var(--sky)">Diversity and Inclusions</span><h3>Inclusion as a Business Imperative</h3><p>We always look to offer a diverse candidate pool to our clients.</p><a class="btn btn-light" href="{r('/diversity-and-inclusions/')}">Read more {I['arrow']}</a></div>
 <div class="panel light"><span class="eyebrow" style="color:var(--navy)">Current Jobs</span><h3>Current Jobs</h3><p>For all enquiries please call Ryan Graham on {PHONE}.</p><a class="btn btn-primary" href="{r('/current-jobs/')}">Current Jobs {I['arrow']}</a></div>
 </div></section>
-{cta_band(p)}'''
+{contact_block(p, "Get in touch")}'''
     page(p, "F1rst Contact Recruitment | Specialists in IT Recruitment, Sydney",
-         "F1rst Contact Recruitment specialises in the contract and permanent recruitment of IT professionals across all industries. Located in Sydney, we work right across Australia.",
+         "F1rst Contact Recruitment specialises in the contract and permanent recruitment of IT professionals across all industries in Australia and globally.",
          body, schemas=[{"@context":"https://schema.org","@type":"WebSite","name":NAME,"url":SITE+"/"}], priority="1.0")
 
 def team():
@@ -425,20 +435,18 @@ def jobs():
     body = page_hero(p, trail, "Current Jobs", "Current <em>Jobs</em>", "For all enquiries please call Ryan Graham") + f'''
 <section><div class="wrap split">
 <div><h2>Contact Ryan Graham</h2>
-<p class="lead">Located in Sydney, we work right across Australia.</p>
+<p class="lead">{LOCATION}.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-primary" href="tel:{PHONE_INTL}">{I['tel']} {PHONE}</a><a class="btn btn-outline" href="mailto:{EMAIL}">{I['mail']} {EMAIL}</a></div></div>
 <div class="grid g2">{xp_cards(p, EXPERTISE[:4])}</div>
 </div></section>'''
     page(p, "Current Jobs – IT Jobs | F1rst Contact Recruitment",
-         "Current IT jobs with F1rst Contact Recruitment. For all enquiries please call Ryan Graham on 0430 306 679. Located in Sydney, we work right across Australia.", body, trail, priority="0.8")
+         "Current IT jobs with F1rst Contact Recruitment. For all enquiries please call Ryan Graham on 0430 306 679. Based in Sydney, we work with clients globally.", body, trail, priority="0.8")
 
-def contact():
-    p = "/contact-us/"
-    trail = [("About","/"),("Contact Us",p)]
+def contact_block(path, heading=""):
     xp_opts = "".join(f"<option>{esc(t)}</option>" for _, t, *_ in EXPERTISE)
-    body = page_hero(p, trail, "Contact Us", "Contact <em>Us</em>", "For all enquiries please call Ryan Graham") + f'''
-<section><div class="wrap contact-grid">
-<div class="cinfo"><h2>Located in Sydney, we work right across Australia</h2>
+    head = f'<div class="section-head center"><span class="eyebrow">Contact Us</span><h2>{heading}</h2><p class="lead" style="margin:0 auto">For all enquiries please call Ryan Graham</p></div>' if heading else ""
+    return f'''<section id="contact"><div class="wrap">{head}<div class="contact-grid">
+<div class="cinfo"><h2>{LOCATION}</h2>
 <div class="crow"><div class="icon">{I['tel']}</div><div><small>Phone</small><b><a href="tel:{PHONE_INTL}">{PHONE}</a></b></div></div>
 <div class="crow"><div class="icon">{I['mail']}</div><div><small>Email</small><b><a href="mailto:{EMAIL}">{EMAIL}</a></b></div></div>
 <div class="crow"><div class="icon">{I['pin']}</div><div><small>Web</small><b>www.fcrecruitment.com.au</b></div></div>
@@ -461,10 +469,42 @@ def contact():
 <p class="form-status" role="status" aria-live="polite"></p>
 <p class="form-note">Prefer to talk? Call Ryan on <a href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
 </form>
-</div></section>'''
+</div></div></section>'''
+
+def contact():
+    p = "/contact-us/"
+    trail = [("About","/"),("Contact Us",p)]
+    body = page_hero(p, trail, "Contact Us", "Contact <em>Us</em>", "For all enquiries please call Ryan Graham") + contact_block(p)
     cp = {"@context":"https://schema.org","@type":"ContactPage","name":"Contact F1rst Contact Recruitment","url":SITE+p,"about":{"@id":SITE+"/#org"}}
     page(p, "Contact Us | F1rst Contact Recruitment",
-         "For all enquiries please call Ryan Graham on 0430 306 679 or email ryan@fcrecruitment.com.au. Located in Sydney, we work right across Australia.", body, trail, [cp], "0.9")
+         "For all enquiries please call Ryan Graham on 0430 306 679 or email ryan@fcrecruitment.com.au. Based in Sydney, we work with clients globally.", body, trail, [cp], "0.9")
+
+def region_tiles():
+    return '<div class="regions">' + "".join(f'<div class="region"><span class="rdot"></span>{esc(x)}</div>' for x in REGIONS) + "</div>"
+
+def international():
+    p = "/international-recruitment/"
+    trail = [("About","/"),("International Recruitment",p)]
+    r = lambda h: rel(p, h)
+    body = page_hero(p, trail, "International Recruitment", "Tech Talent, <em>globally</em>",
+        "F1rst Contact specialises in contract and permanent search and recruitment, focusing on the placement of professionals within the technology sector across all industries globally.") + f'''
+<section><div class="wrap split">
+<div><span class="eyebrow">Where we work</span><h2>Based in Sydney, placing Tech Talent around the world</h2>
+<p class="lead">We work with clients and candidates in Australia, UK/Europe, USA, Singapore, Vietnam, South Africa and across Asia Pacific.</p>
+<p>{ABOUT[1]}</p>
+<p>{ABOUT[2]}</p></div>
+<div>{region_tiles()}</div>
+</div></section>
+<section class="section-sky"><div class="wrap">
+<div class="section-head"><span class="eyebrow">Areas of Expertise</span><h2>We can provide IT professionals in different categories</h2></div>
+<div class="grid g4">{xp_cards(p, EXPERTISE[:8])}</div>
+<p style="margin-top:34px"><a class="btn btn-primary" href="{r('/area-of-expertise/')}">Areas of Expertise {I['arrow']}</a></p>
+</div></section>
+{contact_block(p, "Recruiting internationally?")}'''
+    svc = {"@context":"https://schema.org","@type":"Service","name":"International Tech Recruitment","serviceType":"IT recruitment","provider":{"@id":SITE+"/#org"},"areaServed":[{"@type":"Place","name":x} for x in REGIONS],"url":SITE+p}
+    page(p, "International Tech Recruitment | F1rst Contact Recruitment",
+         "Contract and permanent tech recruitment from Sydney across Australia, UK/Europe, USA, Singapore, Vietnam, South Africa and Asia Pacific.",
+         body, trail, [svc], "0.8")
 
 def notfound():
     p = "/404/"
@@ -477,7 +517,7 @@ def notfound():
     rel = _rel
     PAGES.pop()
 
-for fn in (home, team, testimonials, expertise, fundamentals, diversity, jobs, contact, notfound):
+for fn in (home, team, testimonials, expertise, international, fundamentals, diversity, jobs, contact, notfound):
     fn()
 
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(

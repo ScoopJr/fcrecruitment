@@ -25,6 +25,7 @@
     ['.split > :first-child, .founder > :last-child, .contact-grid > :first-child', 'rv-left'],
     ['.split > :last-child, .founder > :first-child, .contact-grid > :last-child', 'rv-right'],
     ['.duo > .panel, .cta-band, .xp, .toc, .crow', ''],
+    ['.regions > .region', 'rv-zoom'],
   ];
   var items = [];
   if (!reduce) {
