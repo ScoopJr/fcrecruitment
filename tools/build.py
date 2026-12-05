@@ -13,6 +13,11 @@ LINKEDIN = ""  # add Ryan's / the company's LinkedIn URL here, e.g. "https://www
 FORM_ENDPOINT = ""  # optional JSON endpoint for the enquiry form; empty = opens an email to Ryan
 TAGLINE = "F1rst in connecting the right talent to the right opportunity"
 TODAY = datetime.date.today().isoformat()
+import hashlib
+def _v(f):
+    try: return hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8]
+    except OSError: return "1"
+CSS_V, JS_V = _v("site.css"), _v("site.js")
 
 # ---------------------------------------------------------------- icons
 def ic(d):
@@ -213,7 +218,7 @@ def page(path, title, desc, body, trail=None, schemas=(), priority="0.7"):
 <link rel="manifest" href="{r('/site.webmanifest')}">
 <link rel="preload" href="{r('/assets/fonts/merriweather-latin-700-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{r('/assets/fonts/inter-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r('/assets/site.css')}">
+<link rel="stylesheet" href="{r('/assets/site.css')}?v={CSS_V}">
 {ld}
 </head>
 <body>
@@ -222,7 +227,7 @@ def page(path, title, desc, body, trail=None, schemas=(), priority="0.7"):
 {body}
 </main>
 {footer(path)}
-<script src="{r('/assets/site.js')}" defer></script>
+<script src="{r('/assets/site.js')}?v={JS_V}" defer></script>
 </body>
 </html>
 '''
