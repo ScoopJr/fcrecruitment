@@ -95,10 +95,12 @@
     });
   }
 
+  // only the elements that use the scroll value get it, so scrolling doesn't restyle the whole page
+  var para = Array.prototype.slice.call(document.querySelectorAll('.hero, .hero-art, .page-hero, .marquee-track'));
   var ticking = false;
   function onScroll() {
     setSolid();
-    if (!reduce) root.style.setProperty('--sy', Math.min(window.scrollY, 1400));
+    if (!reduce) { var sy = Math.min(window.scrollY, 1400); for (var q = 0; q < para.length; q++) para[q].style.setProperty('--sy', sy); }
     if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; check(); }); }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
