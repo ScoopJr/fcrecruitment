@@ -464,9 +464,6 @@ html{scroll-padding-top:90px}
 .site-header .nav,.site-header .brand img,.site-header .brand span{transition-duration:.5s;transition-timing-function:ease}
 .site-header .menu>li>a,.site-header .menu .cta a{transition:color .5s ease,background-color .5s ease,box-shadow .5s ease}
 .site-header.settle .menu>li{animation:none!important}
-/* current page: subtle underline instead of a box */
-.site-header .menu>li>a[aria-current=page]{background:none!important;position:relative}
-.site-header .menu>li:not(.cta)>a[aria-current=page]::before{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:currentColor;opacity:.7}
-.site-header:not(.solid) .menu>li>a[aria-current=page]{color:#fff}
-.site-header.solid .menu>li>a[aria-current=page]{color:var(--blue-d)}
-@media (max-width:1340px){.site-header .menu>li:not(.cta)>a[aria-current=page]::before{left:12px;right:auto;width:24px;bottom:6px}}
+/* current page: soft highlight box */
+.site-header:not(.solid) .menu>li>a[aria-current=page]{color:#fff;background:rgba(255,255,255,.12)}
+.site-header.solid .menu>li>a[aria-current=page]{color:var(--blue-d);background:var(--sky-3)}
