@@ -374,7 +374,7 @@ def team():
 <div class="badge"><b>Since 2025</b>at F1rst Contact</div></div>
 </div></section>
 <section><div class="wrap"><div class="section-head center"><span class="eyebrow">Testimonials</span><h2>Testimonials</h2></div>{tgrid(TESTIMONIALS[:3])}
-<p style="text-align:center;margin-top:34px"><a class="btn btn-outline" href="{r('/about/testimonials/')}">Read all testimonials {I['arrow']}</a></p></div></section>
+<p style="text-align:center;margin-top:34px"><a class="btn btn-outline" href="{r('/about/testimonials/')}">Read more testimonials {I['arrow']}</a></p></div></section>
 {cta_band(p)}'''
     ryan = {"@context":"https://schema.org","@type":"Person","@id":SITE+"/#ryan","name":"Ryan Graham","jobTitle":"Director | Principal Consultant","worksFor":{"@id":SITE+"/#org"},"email":EMAIL,"telephone":PHONE_INTL,"sameAs":[RYAN_LI],"address":{"@type":"PostalAddress","addressLocality":"Sydney","addressCountry":"AU"}}
     aneesha = {"@context":"https://schema.org","@type":"Person","@id":SITE+"/#aneesha","name":"Aneesha Graham","jobTitle":"Principal Consultant | Executive and Tech Search","worksFor":{"@id":SITE+"/#org"},"sameAs":[ANEESHA_LI],"address":{"@type":"PostalAddress","addressLocality":"Sydney","addressCountry":"AU"}}
