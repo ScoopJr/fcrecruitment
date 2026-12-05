@@ -94,6 +94,32 @@
   setInterval(check, 400);
   onScroll();
 
+
+  // ---- Mobile carousels: dots that follow the swipe ----
+  document.querySelectorAll('.mcar').forEach(function (car) {
+    var kids = Array.prototype.slice.call(car.children);
+    if (kids.length < 2) return;
+    var dots = document.createElement('div');
+    dots.className = 'mcar-dots';
+    kids.forEach(function (k, n) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Show item ' + (n + 1));
+      d.addEventListener('click', function () { car.scrollTo({ left: k.offsetLeft - car.offsetLeft - 24, behavior: 'smooth' }); });
+      dots.appendChild(d);
+    });
+    car.insertAdjacentElement('afterend', dots);
+    var btns = dots.children, raf = 0;
+    function sync() {
+      raf = 0;
+      var best = 0, min = Infinity, left = car.getBoundingClientRect().left + 24;
+      kids.forEach(function (k, n) { var dx = Math.abs(k.getBoundingClientRect().left - left); if (dx < min) { min = dx; best = n; } });
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', i === best);
+    }
+    car.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
+    sync();
+  });
+
   // Pre-select enquiry type from ?type=employer|candidate
   var t = new URLSearchParams(location.search).get('type');
   if (t) { var rb = document.getElementById('type-' + t); if (rb) rb.checked = true; }

@@ -256,8 +256,8 @@ def cta_band(path):
     return f'''<section><div class="wrap"><div class="cta-band"><div><h2>Contact Us</h2><p>For all enquiries please call Ryan Graham. {LOCATION}.</p></div>
 <div class="btns"><a class="btn btn-light" href="tel:{PHONE_INTL}">{I['tel']} {PHONE}</a><a class="btn btn-ghost" href="mailto:{EMAIL}">{EMAIL}</a></div></div></div></section>'''
 
-def tgrid(items):
-    return '<div class="tgrid">' + "".join(
+def tgrid(items, car=True):
+    return f'<div class="tgrid{" mcar" if car else ""}">' + "".join(
         f'<figure class="tcard"><blockquote>{esc(q)}</blockquote><figcaption>{esc(n)}<small>{esc(t)}</small></figcaption></figure>'
         for q, n, t in items) + "</div>"
 
@@ -320,7 +320,7 @@ def home():
 
 <section class="section-sky"><div class="wrap">
 <div class="section-head"><span class="eyebrow">Areas of Expertise</span><h2>We can provide IT professionals in different categories</h2></div>
-<div class="grid g4">{xp_cards(p, EXPERTISE)}</div>
+<div class="grid g4 mcar">{xp_cards(p, EXPERTISE)}</div>
 </div></section>
 
 <section class="world"><div class="wrap split">
@@ -386,7 +386,7 @@ def testimonials():
     p = "/about/testimonials/"
     trail = [("About","/"),("Testimonials",p)]
     body = page_hero(p, trail, "About", "Testimonials") + f'''
-<section><div class="wrap">{tgrid(TESTIMONIALS)}</div></section>{cta_band(p)}'''
+<section><div class="wrap">{tgrid(TESTIMONIALS, car=False)}</div></section>{cta_band(p)}'''
     page(p, "Testimonials | F1rst Contact Recruitment",
          "What clients and candidates say about working with Ryan Graham at F1rst Contact Recruitment, specialists in IT recruitment.", body, trail, priority="0.6")
 
@@ -437,7 +437,7 @@ def jobs():
 <div><h2>Contact Ryan Graham</h2>
 <p class="lead">{LOCATION}.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-primary" href="tel:{PHONE_INTL}">{I['tel']} {PHONE}</a><a class="btn btn-outline" href="mailto:{EMAIL}">{I['mail']} {EMAIL}</a></div></div>
-<div class="grid g2">{xp_cards(p, EXPERTISE[:4])}</div>
+<div class="grid g2 mcar">{xp_cards(p, EXPERTISE[:4])}</div>
 </div></section>'''
     page(p, "Current Jobs – IT Jobs | F1rst Contact Recruitment",
          "Current IT jobs with F1rst Contact Recruitment. For all enquiries please call Ryan Graham on 0430 306 679. Based in Sydney, we work with clients globally.", body, trail, priority="0.8")
@@ -497,7 +497,7 @@ def international():
 </div></section>
 <section class="section-sky"><div class="wrap">
 <div class="section-head"><span class="eyebrow">Areas of Expertise</span><h2>We can provide IT professionals in different categories</h2></div>
-<div class="grid g4">{xp_cards(p, EXPERTISE[:8])}</div>
+<div class="grid g4 mcar">{xp_cards(p, EXPERTISE[:8])}</div>
 <p style="margin-top:34px"><a class="btn btn-primary" href="{r('/area-of-expertise/')}">Areas of Expertise {I['arrow']}</a></p>
 </div></section>
 {contact_block(p, "Recruiting internationally?")}'''

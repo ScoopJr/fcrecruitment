@@ -401,3 +401,20 @@ html.anim .card.rv.in .icon{scale:1}
 
 .site-header .wrap{max-width:1360px}
 .menu a{padding:10px 11px;font-size:.9rem}
+
+/* Mobile: no hero parallax (it pushed the bubble into the text) */
+@media (max-width:900px){.hero-art{translate:none}}
+
+/* Mobile carousels */
+.mcar-dots{display:none}
+@media (max-width:640px){
+  .mcar{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -24px;padding:8px 24px 14px;scroll-padding:0 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .mcar::-webkit-scrollbar{display:none}
+  .mcar>*{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+  .mcar>.card:hover{transform:none}
+  .mcar .tcard{aspect-ratio:auto;min-height:100%;border-radius:120px 120px 0 120px;padding:56px 28px 30px}
+  .mcar-dots{display:flex;justify-content:center;gap:2px;margin-top:6px}
+  .mcar-dots button{width:28px;height:28px;padding:10px 0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+  .mcar-dots button::after{content:"";width:8px;height:8px;border-radius:8px;background:var(--sky-2);transition:width .3s,background .3s}
+  .mcar-dots button.on::after{width:22px;background:var(--blue)}
+}
