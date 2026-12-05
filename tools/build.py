@@ -45,20 +45,44 @@ I = {
 
 # ---------------------------------------------------------------- content
 # ---------------------------------------------------------------- content (wording from the original site)
-# (slug, title, icon, sub-items)
+# (slug, title, icon, sub-items, short line for homepage, longer text for Areas of Expertise page)
 EXPERTISE = [
- ("software-engineers","Software Engineers","code",["Java",".NET","C#","DevOps","C++","Front End"]),
- ("iphone-android-engineers","iPhone and Android Engineers","phone_m",[]),
- ("data-warehouse-bi","Data Warehouse and BI Consultants","chart",[]),
- ("cloud-engineers","Cloud Engineers","cloud",[]),
- ("solutions-architects","Solutions Architects and Designers","arch",["Technical","Pre-Sales"]),
- ("database-administrators","Database Administrators","db",[]),
- ("change-management","Change Management","change",[]),
- ("infrastructure-help-desk","Infrastructure and Help Desk Support","infra",[]),
- ("business-analysts","Business Analysts","ba",[]),
- ("engineering-managers","Engineering Managers and Tech Directors","lead",[]),
- ("project-program-managers","Project and Program Managers","pm",[]),
- ("test-engineers","Test Engineers and Test Analysts","test",[]),
+ ("software-engineers","Software Engineers","code",["Java",".NET","C#","DevOps","C++","Front End"],
+  "Developers across a range of technologies and frameworks.",
+  "We can provide software engineers across a range of technologies, including Java, .NET, C#, DevOps, C++ and Front End. Whether you need a contractor for a project or a permanent addition to your team, we match engineers to both the technology and the culture of your business."),
+ ("iphone-android-engineers","iPhone and Android Engineers","phone_m",[],
+  "Mobile engineers building apps for iPhone and Android.",
+  "Engineers who design and build mobile applications for iPhone and Android devices. We find mobile talent with the right technical skills and experience for your project and your users."),
+ ("data-warehouse-bi","Data Warehouse and BI Consultants","chart",[],
+  "Consultants who turn your data into reporting and insight.",
+  "Data warehouse and BI consultants who design, build and maintain the systems that turn your data into reporting and insight, so the business can make better decisions."),
+ ("cloud-engineers","Cloud Engineers","cloud",[],
+  "Engineers who build and support your cloud environments.",
+  "Cloud engineers with the skills to design, migrate, build and support cloud environments, helping your business get the most out of the cloud."),
+ ("solutions-architects","Solutions Architects and Designers","arch",["Technical","Pre-Sales"],
+  "Technical and Pre-Sales architects and designers.",
+  "Technical and Pre-Sales solutions architects and designers who understand both the technology and the business requirements, and design solutions that meet them."),
+ ("database-administrators","Database Administrators","db",[],
+  "Specialists who keep your databases secure and performing.",
+  "Database administrators who install, maintain, secure and tune the databases your business relies on, keeping your data available and performing."),
+ ("change-management","Change Management","change",[],
+  "Professionals who guide people through change.",
+  "Change management professionals who help your people and teams adopt new systems, processes and ways of working, so that change is successful and lasting."),
+ ("infrastructure-help-desk","Infrastructure and Help Desk Support","infra",[],
+  "Support for your systems, networks and users.",
+  "Infrastructure and help desk professionals who support your systems, networks and users day to day, keeping the business running smoothly."),
+ ("business-analysts","Business Analysts","ba",[],
+  "Analysts who connect the business with technology.",
+  "Business analysts who work with stakeholders to understand business requirements and objectives, and translate them clearly for technology teams."),
+ ("engineering-managers","Engineering Managers and Tech Directors","lead",[],
+  "Leaders for your engineering and technology teams.",
+  "Engineering managers and tech directors who lead teams, set technical direction and deliver against the objectives of the business."),
+ ("project-program-managers","Project and Program Managers","pm",[],
+  "Managers who deliver IT projects and programs.",
+  "Project and program managers who plan, manage and deliver IT projects and programs, keeping stakeholders informed along the way."),
+ ("test-engineers","Test Engineers and Test Analysts","test",[],
+  "Specialists who make sure your software works as it should.",
+  "Test engineers and test analysts who plan and carry out testing, both manual and automated, to make sure your software is delivered to a high standard."),
 ]
 
 TESTIMONIALS = [
@@ -223,18 +247,22 @@ def tgrid(items):
 
 def xp_cards(path, items, link=True):
     out = []
-    for s, t, i, tags in items:
+    for s, t, i, tags, short, _ in items:
         tg = '<div class="tags">' + "".join(f"<span>{esc(x)}</span>" for x in tags) + "</div>" if tags else ""
-        inner = f'<div class="icon">{I[i]}</div><h3>{esc(t)}</h3>{tg}'
+        inner = f'<div class="icon">{I[i]}</div><h3>{esc(t)}</h3><p>{esc(short)}</p>{tg}'
         if link:
             out.append(f'<a class="card card-link" href="{rel(path,"/area-of-expertise/")}#{s}">{inner}</a>')
         else:
             out.append(f'<div class="card" id="{s}">{inner}</div>')
     return "".join(out)
 
-def steps_html(with_icons=False):
-    return '<div class="steps">' + "".join(
-        f'<div class="step">{f"<div class=icon>{I[i]}</div>" if with_icons else ""}<h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, t, d in FUNDAMENTALS) + "</div>"
+def fundamentals_block(eyebrow, heading, intro=""):
+    items = "".join(f'<li class="fstep"><span class="fnum">0{n+1}</span><div class="icon">{I[i]}</div><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for n, (i, t, d) in enumerate(FUNDAMENTALS))
+    ip = f'<p class="lead">{intro}</p>' if intro else ""
+    return f'''<section class="fund"><div class="wrap fund-grid">
+<div class="fund-head"><span class="eyebrow">{eyebrow}</span><h2>{heading}</h2>{ip}</div>
+<div class="fund-rail"><div class="fund-fill"></div><ol class="fund-list">{items}</ol></div>
+</div></section>'''
 
 # ---------------------------------------------------------------- pages
 def home():
@@ -258,9 +286,9 @@ def home():
 </div></section>
 
 <div class="stats"><div class="wrap"><div class="grid g4">
-<div class="stat"><b>10+</b><span>Years experience within the Australian market</span></div>
-<div class="stat"><b>2006</b><span>Ryan began his recruitment career</span></div>
-<div class="stat"><b>2013</b><span>F1rst Contact Recruitment established</span></div>
+<div class="stat"><b data-count="10" data-suffix="+">10+</b><span>Years experience within the Australian market</span></div>
+<div class="stat"><b data-count="2006">2006</b><span>Ryan began his recruitment career</span></div>
+<div class="stat"><b data-count="2013">2013</b><span>F1rst Contact Recruitment established</span></div>
 <div class="stat"><b>IT</b><span>Contract and permanent, across all industries</span></div>
 </div></div></div>
 
@@ -279,10 +307,7 @@ def home():
 <div class="grid g4">{xp_cards(p, EXPERTISE)}</div>
 </div></section>
 
-<section><div class="wrap">
-<div class="section-head center"><span class="eyebrow">Our Recruitment Fundamentals</span><h2>To ensure a smooth process, we implement the following performance criteria</h2></div>
-{steps_html()}
-</div></section>
+{fundamentals_block("Our Recruitment Fundamentals", "To ensure a smooth process, we implement the following performance criteria")}
 
 <section class="section-sky"><div class="wrap">
 <div class="section-head center"><span class="eyebrow">Testimonials</span><h2>Testimonials</h2></div>
@@ -334,10 +359,15 @@ def testimonials():
 def expertise():
     p = "/area-of-expertise/"
     trail = [("About","/"),("Areas of Expertise",p)]
+    toc = "".join(f'<li><a href="#{s}">{esc(t)}</a></li>' for s, t, *_ in EXPERTISE)
+    def row(s, t, i, tags, long):
+        tg = ('<div class="tags">' + "".join(f"<span>{esc(x)}</span>" for x in tags) + "</div>") if tags else ""
+        return f'<article class="xp" id="{s}"><div class="icon">{I[i]}</div><div><h2>{esc(t)}</h2><p>{esc(long)}</p>{tg}</div></article>'
+    rows = "".join(row(s, t, i, tags, long) for s, t, i, tags, short, long in EXPERTISE)
     body = page_hero(p, trail, "Areas of Expertise", "Areas of <em>Expertise</em>", "We can provide IT professionals in different categories:") + f'''
-<section><div class="wrap"><div class="grid g3">{xp_cards(p, EXPERTISE, link=False)}</div></div></section>{cta_band(p)}'''
+<section><div class="wrap with-toc"><aside class="toc"><h3>Areas of Expertise</h3><ol>{toc}</ol></aside><div>{rows}</div></div></section>{cta_band(p)}'''
     svc = {"@context":"https://schema.org","@type":"ItemList","name":"Areas of Expertise","itemListElement":[
-        {"@type":"ListItem","position":n+1,"item":{"@type":"Service","name":t,"serviceType":"IT recruitment","provider":{"@id":SITE+"/#org"},"areaServed":"Australia","url":f"{SITE}{p}#{s}"}} for n,(s,t,*_) in enumerate(EXPERTISE)]}
+        {"@type":"ListItem","position":n+1,"item":{"@type":"Service","name":t,"serviceType":"IT recruitment","description":long,"provider":{"@id":SITE+"/#org"},"areaServed":"Australia","url":f"{SITE}{p}#{s}"}} for n,(s,t,i,tags,short,long) in enumerate(EXPERTISE)]}
     page(p, "Areas of Expertise – IT Recruitment | F1rst Contact Recruitment",
          "We can provide IT professionals in different categories: software engineers (Java, .NET, C#, DevOps, C++, Front End), cloud, data warehouse and BI, architects, DBAs, BAs, testers and more.",
          body, trail, [svc], "0.9")
@@ -346,7 +376,7 @@ def fundamentals():
     p = "/our-recruitment-fundamentals/"
     trail = [("About","/"),("Our Recruitment Fundamentals",p)]
     body = page_hero(p, trail, "Our Recruitment Fundamentals", "Our Recruitment <em>Fundamentals</em>", "To ensure a smooth process, we implement the following performance criteria:") + f'''
-<section><div class="wrap">{steps_html(True)}</div></section>{cta_band(p)}'''
+{fundamentals_block("Our Recruitment Fundamentals", "Performance criteria")}{cta_band(p)}'''
     page(p, "Our Recruitment Fundamentals | F1rst Contact Recruitment",
          "To ensure a smooth process we invest in understanding the brief, run an inclusive and broad process, and conduct thorough candidate interviews.", body, trail, priority="0.7")
 

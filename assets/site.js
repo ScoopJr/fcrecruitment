@@ -1,9 +1,10 @@
 // F1rst Contact Recruitment — site behaviour
 (function () {
+  var root = document.documentElement;
   var header = document.querySelector('.site-header');
   var burger = document.querySelector('.burger');
-  function onScroll() { header && header.classList.toggle('scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   if (burger) burger.addEventListener('click', function () {
     var open = document.body.classList.toggle('nav-open');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -12,12 +13,87 @@
     a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
   });
 
-  // Pre-select enquiry type from ?type=employer|candidate
-  var params = new URLSearchParams(location.search);
-  var t = params.get('type');
-  if (t) { var r = document.getElementById('type-' + t); if (r) r.checked = true; }
+  // ---- Reveal on scroll ----
+  // Content is visible by default; animations only switch on once this script runs.
+  // Uses scroll position (getBoundingClientRect) rather than IntersectionObserver,
+  // plus a timer, so nothing can stay hidden on mobile browsers.
+  var groups = [
+    ['.section-head, .page-hero + section .prose > *, .fund-head', ''],
+    ['.grid > .card, .grid > a.card', ''],
+    ['.stat', 'rv-zoom'],
+    ['.tgrid > .tcard', ''],
+    ['.split > :first-child, .founder > :last-child, .contact-grid > :first-child', 'rv-left'],
+    ['.split > :last-child, .founder > :first-child, .contact-grid > :last-child', 'rv-right'],
+    ['.duo > .panel, .cta-band, .xp, .toc, .crow', ''],
+  ];
+  var items = [];
+  if (!reduce) {
+    groups.forEach(function (g) {
+      document.querySelectorAll(g[0]).forEach(function (el) {
+        if (el.classList.contains('rv') || el.closest('.hero')) return;
+        el.classList.add('rv');
+        if (g[1]) el.classList.add(g[1]);
+        var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+        el.style.setProperty('--i', Math.min(sib, 5));
+        items.push(el);
+      });
+    });
+    root.classList.add('anim');
+  }
 
-  // Enquiry form: posts JSON to data-endpoint when set, otherwise opens an email to Ryan.
+  // ---- Count-up for stats ----
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  function runCount(el) {
+    var target = +el.getAttribute('data-count'), suffix = el.getAttribute('data-suffix') || '';
+    var from = target > 100 ? target - 25 : 0, t0 = null, dur = 1400;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (target - from) * e) + suffix;
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ---- Fundamentals: highlight the step at the reading line ----
+  var rails = Array.prototype.slice.call(document.querySelectorAll('.fund-rail'));
+
+  function check() {
+    var vh = window.innerHeight;
+    for (var i = items.length - 1; i >= 0; i--) {
+      var r = items[i].getBoundingClientRect();
+      if (r.top < vh * 0.9 && r.bottom > 0) { items[i].classList.add('in'); items.splice(i, 1); }
+    }
+    for (var j = counters.length - 1; j >= 0; j--) {
+      var c = counters[j].getBoundingClientRect();
+      if (c.top < vh * 0.92) { if (!reduce) runCount(counters[j]); counters.splice(j, 1); }
+    }
+    rails.forEach(function (rail) {
+      var steps = rail.querySelectorAll('.fstep'), line = vh * 0.5, active = -1;
+      steps.forEach(function (s, n) { var b = s.getBoundingClientRect(); if (b.top < line) active = n; });
+      steps.forEach(function (s, n) {
+        s.classList.toggle('active', n === active);
+        s.classList.toggle('done', n < active);
+      });
+      var rr = rail.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (line - rr.top) / rr.height));
+      rail.style.setProperty('--p', p.toFixed(3));
+    });
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 8);
+    if (!reduce) root.style.setProperty('--sy', Math.min(window.scrollY, 1400));
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; check(); }); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', onScroll);
+  setInterval(check, 400);
+  onScroll();
+
+  // ---- Enquiry form: posts JSON to data-endpoint when set, otherwise opens an email to Ryan ----
   var form = document.querySelector('form.enquiry');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -27,12 +103,12 @@
     if (endpoint) {
       status.textContent = 'Sending…';
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw 0; form.reset(); status.textContent = 'Thanks — Ryan will be in touch shortly.'; })
+        .then(function (r) { if (!r.ok) throw 0; form.reset(); status.textContent = 'Thank you — Ryan will be in touch.'; })
         .catch(function () { status.textContent = 'Something went wrong. Please email ryan@fcrecruitment.com.au.'; });
     } else {
-      var subject = (data.type === 'candidate' ? 'Candidate enquiry' : 'Hiring enquiry') + ' — ' + (data.name || '');
+      var subject = 'Website enquiry — ' + (data.name || '');
       var body = 'Name: ' + (data.name || '') + '\nEmail: ' + (data.email || '') + '\nPhone: ' + (data.phone || '') +
-        '\nCompany / role: ' + (data.company || '') + '\n\n' + (data.message || '');
+        '\nCompany: ' + (data.company || '') + '\n\n' + (data.message || '');
       location.href = 'mailto:ryan@fcrecruitment.com.au?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       status.textContent = 'Opening your email app…';
     }
