@@ -5,12 +5,25 @@
   var burger = document.querySelector('.burger');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Header: transparent at the top, solid once you scroll (or while the mobile menu is open)
+  var wasSolid = null;
+  function setSolid() {
+    if (!header) return;
+    var solid = window.scrollY > 10 || document.body.classList.contains('nav-open');
+    if (solid === wasSolid) return;
+    header.classList.toggle('solid', solid);
+    if (solid && wasSolid === false && !reduce) {
+      header.classList.remove('settle'); void header.offsetWidth; header.classList.add('settle');
+    }
+    wasSolid = solid;
+  }
   if (burger) burger.addEventListener('click', function () {
     var open = document.body.classList.toggle('nav-open');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    setSolid();
   });
   document.querySelectorAll('.menu a').forEach(function (a) {
-    a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
+    a.addEventListener('click', function () { document.body.classList.remove('nav-open'); setSolid(); });
   });
 
   // ---- Reveal on scroll ----
@@ -84,7 +97,7 @@
 
   var ticking = false;
   function onScroll() {
-    if (header) header.classList.toggle('scrolled', window.scrollY > 8);
+    setSolid();
     if (!reduce) root.style.setProperty('--sy', Math.min(window.scrollY, 1400));
     if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; check(); }); }
   }
