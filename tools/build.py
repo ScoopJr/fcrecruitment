@@ -462,7 +462,7 @@ def contact_block(path, heading=""):
 <input type="radio" name="type" value="candidate" id="type-candidate"><label for="type-candidate">I'm looking for a role</label></div></div>
 <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
 <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-<div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
 <div><label for="f-company">Company / current role</label><input id="f-company" name="company"></div>
 <div class="full"><label for="f-area">Area</label><select id="f-area" name="area"><option value="">Choose an area (optional)</option>{xp_opts}</select></div>
 <div class="full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Tell us about the role you're hiring for, or the role you're looking for."></textarea></div>

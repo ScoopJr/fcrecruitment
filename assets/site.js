@@ -179,7 +179,7 @@
     var data = Object.fromEntries(new FormData(form).entries());
     var status = form.querySelector('.form-status');
     var btn = form.querySelector('button[type=submit]');
-    if (!data.name || !data.email) { status.textContent = 'Please add your name and email.'; return; }
+    if (!data.name || !data.email || !data.phone) { status.textContent = 'Please add your name, email and phone.'; return; }
     if (!form.querySelector('#f-email').checkValidity()) { status.textContent = 'Please check your email address.'; return; }
     var lines = [
       'Enquiry type: ' + (data.type === 'candidate' ? 'Looking for a role' : 'Hiring'),
@@ -194,7 +194,8 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         client_slug: form.getAttribute('data-slug'),
-        name: data.name, email: data.email, phone: data.phone || '',
+        enquiry_type: 'enquiry',
+        name: data.name, email: data.email, phone: data.phone,
         message: lines.join('\n'),
         website: data.website || ''
       })
