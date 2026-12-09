@@ -172,24 +172,36 @@
   var t = new URLSearchParams(location.search).get('type');
   if (t) { var rb = document.getElementById('type-' + t); if (rb) rb.checked = true; }
 
-  // ---- Enquiry form: posts JSON to data-endpoint when set, otherwise opens an email to Ryan ----
+  // ---- Enquiry form: sends to the shared site-leads backend, which emails Ryan ----
   var form = document.querySelector('form.enquiry');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var data = Object.fromEntries(new FormData(form).entries());
     var status = form.querySelector('.form-status');
-    var endpoint = form.getAttribute('data-endpoint');
-    if (endpoint) {
-      status.textContent = 'Sending…';
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw 0; form.reset(); status.textContent = 'Thank you — Ryan will be in touch.'; })
-        .catch(function () { status.textContent = 'Something went wrong. Please email ryan@fcrecruitment.com.au.'; });
-    } else {
-      var subject = (data.type === 'candidate' ? 'Candidate enquiry' : 'Hiring enquiry') + ' — ' + (data.name || '');
-      var body = 'Name: ' + (data.name || '') + '\nEmail: ' + (data.email || '') + '\nPhone: ' + (data.phone || '') +
-        '\nCompany / role: ' + (data.company || '') + '\nArea: ' + (data.area || '') + '\n\n' + (data.message || '');
-      location.href = 'mailto:ryan@fcrecruitment.com.au?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      status.textContent = 'Opening your email app…';
-    }
+    var btn = form.querySelector('button[type=submit]');
+    if (!data.name || !data.email) { status.textContent = 'Please add your name and email.'; return; }
+    if (!form.querySelector('#f-email').checkValidity()) { status.textContent = 'Please check your email address.'; return; }
+    var lines = [
+      'Enquiry type: ' + (data.type === 'candidate' ? 'Looking for a role' : 'Hiring'),
+      'Company / current role: ' + (data.company || '-'),
+      'Area: ' + (data.area || '-'),
+      '',
+      data.message || ''
+    ];
+    btn.disabled = true; status.textContent = 'Sending…';
+    fetch(form.getAttribute('data-endpoint'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        client_slug: form.getAttribute('data-slug'),
+        name: data.name, email: data.email, phone: data.phone || '',
+        message: lines.join('\n'),
+        website: data.website || ''
+      })
+    })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw 0; }); })
+      .then(function () { form.reset(); status.textContent = 'Thank you — your enquiry has been sent. Ryan will be in touch shortly.'; })
+      .catch(function () { status.textContent = 'Sorry, something went wrong. Please call Ryan on 0430 306 679 or email ryan@fcrecruitment.com.au.'; })
+      .then(function () { btn.disabled = false; });
   });
 })();

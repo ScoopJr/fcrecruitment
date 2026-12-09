@@ -12,7 +12,8 @@ EMAIL = "ryan@fcrecruitment.com.au"
 LINKEDIN = "https://www.linkedin.com/company/f1rst-contact-recruitment/"
 RYAN_LI = "https://www.linkedin.com/in/ryangraham1/"
 ANEESHA_LI = "https://www.linkedin.com/in/aneeshagraham/"
-FORM_ENDPOINT = ""  # optional JSON endpoint for the enquiry form; empty = opens an email to Ryan
+FORM_ENDPOINT = "https://www.missedcalls.com.au/api/site-leads"  # shared site-leads backend
+FORM_SLUG = "fc-recruitment"
 TAGLINE = "F1rst in connecting the right talent to the right opportunity"
 TODAY = datetime.date.today().isoformat()
 import hashlib
@@ -452,7 +453,8 @@ def contact_block(path, heading=""):
 <div class="crow"><div class="icon">{I['pin']}</div><div><small>Web</small><b>www.fcrecruitment.com.au</b></div></div>
 <div class="crow"><div class="icon">{I['in']}</div><div><small>Social Networks</small><b><a href="{LINKEDIN}" target="_blank" rel="noopener">F1rst Contact Recruitment</a></b><b><a href="{RYAN_LI}" target="_blank" rel="noopener">Ryan Graham</a></b></div></div>
 </div>
-<form class="enquiry" data-endpoint="{FORM_ENDPOINT}" novalidate>
+<form class="enquiry" data-endpoint="{FORM_ENDPOINT}" data-slug="{FORM_SLUG}" novalidate>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
 <h2 style="font-size:1.5rem">Send an enquiry</h2>
 <div class="fields">
 <div class="full"><div class="toggle" role="radiogroup" aria-label="I am">
