@@ -14,6 +14,8 @@ RYAN_LI = "https://www.linkedin.com/in/ryangraham1/"
 ANEESHA_LI = "https://www.linkedin.com/in/aneeshagraham/"
 FORM_ENDPOINT = "https://www.missedcalls.com.au/api/site-leads"  # shared site-leads backend
 FORM_SLUG = "fc-recruitment"
+LEGAL_NAME = "F1rst Contact Recruitment Pty Ltd"
+ABN = "36 162 856 993"
 TAGLINE = "F1rst in connecting the right talent to the right opportunity"
 TODAY = datetime.date.today().isoformat()
 import hashlib
@@ -173,7 +175,7 @@ def footer(path):
 <div><h4>Areas of Expertise</h4><ul>{xp}<li><a href="{r('/area-of-expertise/')}">View all &rarr;</a></li></ul></div>
 <div><h4>Contact Us</h4><ul><li><a href="tel:{PHONE_INTL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{LOCATION}</li>{li}</ul></div>
 </div>
-<div class="fbottom"><span>&copy; {datetime.date.today().year} {NAME}</span><span>Specialists in IT Recruitment</span></div>
+<div class="fbottom"><span>&copy; {datetime.date.today().year} {LEGAL_NAME} &middot; <span style="white-space:nowrap">ABN {ABN}</span></span><span><a href="{r('/privacy-policy/')}">Privacy Policy</a></span><span class="credit">Built by <a href="https://missedcalls.com.au" target="_blank" rel="noopener">MissedCalls.com.au</a></span></div>
 </div></footer>
 <div class="callbar"><a href="tel:{PHONE_INTL}">{I['tel']}Call Ryan</a><a href="mailto:{EMAIL}">{I['mail']}Email</a></div>'''
 
@@ -189,6 +191,8 @@ def org_schema():
       "founder":{"@type":"Person","@id":SITE+"/#ryan","name":"Ryan Graham","jobTitle":"Director | Principal Consultant"},
       "knowsAbout":["IT recruitment","Contract recruitment","Permanent recruitment"]+[t for _,t,*_ in EXPERTISE],
       "slogan":TAGLINE,
+      "legalName":LEGAL_NAME,
+      "taxID":ABN.replace(" ", ""),
     }
     if LINKEDIN: o["sameAs"]=[LINKEDIN]
     return o
@@ -469,7 +473,7 @@ def contact_block(path, heading=""):
 </div>
 <p style="margin:22px 0 0"><button class="btn btn-primary" type="submit">Send enquiry {I['arrow']}</button></p>
 <p class="form-status" role="status" aria-live="polite"></p>
-<p class="form-note">Prefer to talk? Call Ryan on <a href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
+<p class="form-note">Prefer to talk? Call Ryan on <a href="tel:{PHONE_INTL}">{PHONE}</a>. We only use your details to respond to your enquiry &ndash; see our <a href="{rel(path,'/privacy-policy/')}">Privacy Policy</a>.</p>
 </form>
 </div></div></section>'''
 
@@ -508,6 +512,44 @@ def international():
          "Contract and permanent tech recruitment from Sydney across Australia, UK/Europe, USA, Singapore, Vietnam, South Africa and Asia Pacific.",
          body, trail, [svc], "0.8")
 
+def privacy():
+    p = "/privacy-policy/"
+    trail = [("About","/"),("Privacy Policy",p)]
+    body = page_hero(p, trail, "Privacy Policy", "Privacy <em>Policy</em>", "How we handle your personal information.") + f'''
+<section><div class="wrap"><div class="prose">
+<p><b>{LEGAL_NAME}</b> (ABN {ABN}) (&ldquo;we&rdquo;, &ldquo;us&rdquo;) respects your privacy. This policy explains how we collect, use and look after personal information, including when you use this website. Last updated: December 2026.</p>
+
+<h2>What we collect</h2>
+<p>When you send an enquiry through this website, we collect the details you give us: your name, email address, phone number, company or current role, the area you&rsquo;re interested in, and your message.</p>
+<p>As a recruitment business, we may also collect information you share with us directly, such as your CV, work history, skills, references and the roles you&rsquo;re interested in.</p>
+
+<h2>How we use it</h2>
+<ul class="checks">
+<li>To respond to your enquiry</li>
+<li>To match candidates with suitable roles, and clients with suitable candidates</li>
+<li>To keep in touch about relevant opportunities, if you&rsquo;d like us to</li>
+</ul>
+<p>We will not share a candidate&rsquo;s details with a client without their agreement, and we never sell personal information.</p>
+
+<h2>How enquiries are handled and stored</h2>
+<p>Enquiries sent through this website are delivered to us by email through a secure form service, which also keeps a record of each enquiry. The providers that run this service and host this website may store or process information outside Australia, including in India and the United States. We only use providers that take reasonable steps to keep information secure.</p>
+
+<h2>Cookies and tracking</h2>
+<p>This website does not use advertising or tracking cookies, and does not run analytics. Like most websites, our hosting provider may keep basic technical logs (such as IP addresses) for security and to keep the site running.</p>
+
+<h2>Keeping your information secure</h2>
+<p>We take reasonable steps to protect personal information from misuse, loss and unauthorised access, and we keep it only as long as we need it.</p>
+
+<h2>Accessing or correcting your information</h2>
+<p>You can ask to see, correct or delete the personal information we hold about you at any time. Email <a href="mailto:{EMAIL}">{EMAIL}</a> or call {PHONE}.</p>
+
+<h2>Questions or complaints</h2>
+<p>If you have a question or concern about how we have handled your information, please contact Ryan Graham at <a href="mailto:{EMAIL}">{EMAIL}</a> and we will respond as soon as we can. If you are not satisfied with our response, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au" target="_blank" rel="noopener">oaic.gov.au</a>.</p>
+</div></div></section>'''
+    page(p, "Privacy Policy | F1rst Contact Recruitment",
+         "How F1rst Contact Recruitment collects, uses and protects personal information, including enquiries sent through this website.",
+         body, trail, priority="0.3")
+
 def notfound():
     p = "/404/"
     body = f'''<section class="page-hero" style="padding:0"><div class="wrap"><span class="eyebrow">404</span><h1>Page not found</h1>
@@ -519,7 +561,7 @@ def notfound():
     rel = _rel
     PAGES.pop()
 
-for fn in (home, team, testimonials, expertise, international, fundamentals, diversity, jobs, contact, notfound):
+for fn in (home, team, testimonials, expertise, international, fundamentals, diversity, jobs, contact, privacy, notfound):
     fn()
 
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(

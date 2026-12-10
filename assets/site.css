@@ -66,7 +66,7 @@ em.hl{font-style:italic;color:var(--blue);font-weight:400}
 .menu .cta a:hover{background:var(--blue);color:#fff}
 .burger{display:none;background:none;border:0;width:44px;height:44px;border-radius:12px;cursor:pointer;color:var(--navy)}
 .burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;border-radius:2px;transition:.25s}
-@media (max-width:1340px){
+@media (max-width:1360px){
   .burger{display:block}
   .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;align-items:stretch;background:#fff;padding:12px 20px 28px;gap:2px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);max-height:calc(100vh - 78px);overflow:auto;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s}
   .nav-open .menu{transform:none;opacity:1;visibility:visible}
@@ -435,7 +435,7 @@ html.anim .card.rv.in .icon{scale:1}
 .site-header.solid .brand img{width:40px;height:40px}
 .site-header.solid .brand span{font-size:1.02rem;color:var(--navy)}
 @keyframes settle{from{opacity:0;translate:0 -12px}to{opacity:1;translate:0 0}}
-@media (min-width:1341px){
+@media (min-width:1361px){
   .site-header.settle .menu>li{animation:settle .5s cubic-bezier(.2,.7,.2,1) both}
   .site-header.settle .menu>li:nth-child(2){animation-delay:.04s}.site-header.settle .menu>li:nth-child(3){animation-delay:.08s}
   .site-header.settle .menu>li:nth-child(4){animation-delay:.12s}.site-header.settle .menu>li:nth-child(5){animation-delay:.16s}
@@ -446,7 +446,7 @@ html.anim .card.rv.in .icon{scale:1}
 .hero .wrap{padding-top:190px}
 .page-hero .wrap{padding-top:160px}
 html{scroll-padding-top:90px}
-@media (max-width:1340px){
+@media (max-width:1360px){
   .site-header .nav{height:80px}
   .site-header.solid .nav{height:64px}
   .site-header .brand img{width:46px;height:46px}
@@ -483,3 +483,8 @@ html{scroll-padding-top:90px}
 .fund-fill{height:calc(100% - 24px);transform-origin:top;transform:scaleY(var(--p,0));transition:none;will-change:transform}
 .fstep{will-change:opacity,scale}
 @media (prefers-reduced-motion:reduce){.fstep{opacity:1;scale:1}}
+/* keep the full menu on one line at 1366px laptops */
+.site-header .brand span{font-size:1.1rem}
+.site-header.solid .brand span{font-size:1rem}
+.site-header .menu a{padding:10px 9px}
+.menu .cta a{margin-left:6px}
